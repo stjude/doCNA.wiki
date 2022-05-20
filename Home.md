@@ -102,7 +102,4 @@ File contain found runs of symbols (N,U, or E) together with number of found sol
 
 File reports all found solutions for each run. Intended as an aid in more in-depth analysis of complex cases.
 
-
-
-![image](https://user-images.githubusercontent.com/103218699/169573241-6c17f36c-9e7c-43fe-99df-1d435996013b.png)
  
