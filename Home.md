@@ -1,4 +1,4 @@
-# doCNA - sensitive detection of Copy Number Alteration in single sample WGS data 
+# doCNA - mathematical model based decomposition of Whole Genome Sequencing data decomposition into regions of different Copy Number status 
 
 
 ## Brief description
@@ -36,9 +36,6 @@ optional arguments:
 
   -v {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}, --verbosity_stderr {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}
                         Level of verbosity for std.err logger.
-
-  -m MEDIAN_COVERAGE, --median_coverage MEDIAN_COVERAGE
-                        Genome median coverage to use instead of estimated value. Non-positive values are ignored.
 
   -r, --report_solutions
                         Generate report with all solutions.
