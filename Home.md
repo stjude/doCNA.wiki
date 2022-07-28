@@ -7,7 +7,7 @@ Script first analyses the input WGS data, extracting basics parameters of the da
 For a detail description of the method, please refer to the: TBP. In general it is strongly encourage.
 
 ## Running the script
-
+```
 Usage: __main__.py [-h] [-s SAMPLE_NAME] -i INPT_FILE [-f FILTER_MARKERS] [-n NO_PROCESSES] [-c CONFIG] [-a ASSEMBLY] [-v {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}] [-m MEDIAN_COVERAGE] [-r]
 
 Scan chromosomes in search for non-HE segments. Assigns copy numbers if can.
@@ -42,7 +42,7 @@ optional arguments:
 
   -r, --report_solutions
                         Generate report with all solutions.
-
+```
 ## Input files format
 
 ### The input file
