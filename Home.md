@@ -22,9 +22,6 @@ optional arguments:
   -i INPT_FILE, --inpt_file INPT_FILE
                         Input file name or path to the file.
 
-  -f FILTER_MARKERS, --filter_markers FILTER_MARKERS
-                        Filter supplied markers to use only SuperGood. Default: True.
-
   -n NO_PROCESSES, --no_processes NO_PROCESSES
                         Number of processes to use. Default: 1
 
