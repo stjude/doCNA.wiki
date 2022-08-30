@@ -1,5 +1,6 @@
 # doCNA - mathematical model based decomposition of Whole Genome Sequencing data decomposition into regions of different Copy Number status 
 
+## How to install
 
 ## Brief description
 Script first analyses the input WGS data, extracting basics parameters of the data. Those parameters are used later to meaningfully segment each of the chromosomes (except sex chromosomes) into fragments of different CNA status. Currently, the analysis is limited to three models: copy gain, copy loss and copy neutral loss of heterozygosity.
@@ -8,34 +9,30 @@ For a detail description of the method, please refer to the: TBP. In general it 
 
 ## Running the script
 ```
-Usage: __main__.py [-h] [-s SAMPLE_NAME] -i INPT_FILE [-f FILTER_MARKERS] [-n NO_PROCESSES] [-c CONFIG] [-a ASSEMBLY] [-v {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}] [-m MEDIAN_COVERAGE] [-r]
+usage: __main__.py [-h] [-s SAMPLE_NAME] [-n NO_PROCESSES] -i INPUT_FILE [-c CONFIG] [-a ASSEMBLY]
+                   [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}] [-r] [-m0 COVERAGE_DIPLOID] [-v]
 
 Scan chromosomes in search for non-HE segments. Assigns copy numbers if can.
 
 optional arguments:
-
   -h, --help            show this help message and exit
-
   -s SAMPLE_NAME, --sample_name SAMPLE_NAME
-                        Input sample name. If not specified, sample name is infered from the input file name.
-
-  -i INPT_FILE, --inpt_file INPT_FILE
-                        Input file name or path to the file.
-
+                        Input sample name. Default: from file name.
   -n NO_PROCESSES, --no_processes NO_PROCESSES
-                        Number of processes to use. Default: 1
-
+                        Number of processes. Default: 1
+  -i INPUT_FILE, --input_file INPUT_FILE
+                        Input file name.
   -c CONFIG, --config CONFIG
-                        INI file with parameters for the run of the script.
-
+                        INI file with parameters
   -a ASSEMBLY, --assembly ASSEMBLY
-                        Name of the assembly.
-
-  -v {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}, --verbosity_stderr {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}
+                        Assembly
+  -l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}, --level {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}
                         Level of verbosity for std.err logger.
-
   -r, --report_solutions
                         Generate report with all solutions.
+  -m0 COVERAGE_DIPLOID, --coverage_diploid COVERAGE_DIPLOID
+                        Coverage of diploid.
+  -v, --version         Print version
 ```
 ## Input files format
 
