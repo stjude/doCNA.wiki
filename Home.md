@@ -3,14 +3,15 @@
 ## How to install
 
 ## Brief description
-Script first analyses the input WGS data, extracting basics parameters of the data. Those parameters are used later to meaningfully segment each of the chromosomes (except sex chromosomes) into fragments of different CNA status. Currently, the analysis is limited to three models: copy gain, copy loss and copy neutral loss of heterozygosity.
+After initial filtration, the script extracts parameters of diploid state as a reference point. The genome, except sex chromosome, is next divided into segments of uniform CNV status. In the last step CNV types are assigned to each of the segments in regard to this reference. 
 
-For a detail description of the method, please refer to the: TBP. In general it is strongly encourage.
+For a detail description of the method, please refer to the: TBP. In general it is strongly encourage to learn about details of the method.
 
 ## Running the script
 ```
-usage: __main__.py [-h] [-s SAMPLE_NAME] [-n NO_PROCESSES] -i INPUT_FILE [-c CONFIG] [-a ASSEMBLY]
-                   [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}] [-r] [-m0 COVERAGE_DIPLOID] [-v]
+usage: __main__.py [-h] [-s SAMPLE_NAME] [-n NO_PROCESSES] -i INPUT_FILE
+                   [-c CONFIG] [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}]
+                   [-r] [-m0 COVERAGE_DIPLOID] [-v]
 
 Scan chromosomes in search for non-HE segments. Assigns copy numbers if can.
 
@@ -24,8 +25,6 @@ optional arguments:
                         Input file name.
   -c CONFIG, --config CONFIG
                         INI file with parameters
-  -a ASSEMBLY, --assembly ASSEMBLY
-                        Assembly
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}, --level {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}
                         Level of verbosity for std.err logger.
   -r, --report_solutions
@@ -48,13 +47,11 @@ The input file with read counts, _-i_, is expected to contain five columns:
 The exact names of the columns can be specified in the config file, in the [InputColumns] section.
 
 
-Besides the above, script expects two more files with genomic data: cyto-bands and list of SuperGood markers, unless it is specified not to filter (_-f False_).
-
-{ASSEMBLY} is as specified with _-a_ parameter.
+Besides the above, script expects two more files with genomic data: cyto-bands and list of SuperGood markers, unless it is specified not to filter (_-f False_) input file. Files names must be specified in [Input] section of the config file.
 
 ### Cyto-band file
 
-Name of the file is as follows {ASSEMBLY}_cytoBand.dat. File is expected to contain five, tab delimited, columns:
+File is expected to contain five, tab delimited, columns:
 * '#chrom': name of the chromosome
 * chromStart: start position
 * chromEnd: end position
@@ -63,7 +60,7 @@ Name of the file is as follows {ASSEMBLY}_cytoBand.dat. File is expected to cont
 
 ### SuperGood markers file
 
-Name of the file is as follows {ASSEMBLY}_cytoBand.dat. File is expected to contain two, tab delimited, columns: 
+File is expected to contain two, tab delimited, columns: 
 * chromosome name
 * genomic position
 
@@ -75,7 +72,7 @@ Script can output 5 files: found CNA segments, processed data, detailed log, run
 
 ### CNA segments _{sample_name}.bed_
 
-Found CNA segments are reported in a format of BED file, with 7 columns. First three describe genomic range (chromosome, start, end). Estimated coverage is reported in 4th column. If segment fits any of considered models, last three columns contain model {cn1, cn3, cnL}, clonality (0,1), and score. Score greater than 10 suggests strong possibility of non-heterozygosity in a given region.
+Found CNA segments are reported in a format of BED file, with 7 columns. First three describe genomic range (chromosome, start, end) followed by estimated parameters: allelic imbalance, coverage, copy number, model, distance to model, model score, clonality, clonality score, distance to noise, cytobands, centromere fraction, call. 
 
 ###  Processed data _{sample_name}.dat_
 
@@ -85,12 +82,10 @@ File contains input count data, filtered through SG markers list, unless specifi
 
 Contents of this file is self-explanatory. 
 
-### Runs _{sample_name}.run_
-
-File contain found runs of symbols (N,U, or E) together with number of found solutions and segments. Intended as an aid in more in-depth analysis of complex cases.
-
 ### Solutions _{sample_name}.solutions_
 
 File reports all found solutions for each run. Intended as an aid in more in-depth analysis of complex cases.
 
- 
+### Parameters _{sample_name}.par_
+
+Genome-wide parameters are dumped into this file. 
