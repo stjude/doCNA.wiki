@@ -22,7 +22,7 @@ optional arguments:
   -n NO_PROCESSES, --no_processes NO_PROCESSES
                         Number of processes. Default: 1
   -i INPUT_FILE, --input_file INPUT_FILE
-                        Input file name.
+                        Name of the input file with alleles' counts.
   -c CONFIG, --config CONFIG
                         INI file with parameters
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}, --level {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}
