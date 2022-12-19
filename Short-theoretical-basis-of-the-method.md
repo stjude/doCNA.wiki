@@ -1,0 +1,1 @@
+The method is based on the simultaneous analysis of coverage and allelic imbalance.
