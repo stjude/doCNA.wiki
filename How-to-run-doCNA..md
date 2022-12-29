@@ -3,17 +3,19 @@
 ## How to install
 
 ## Brief description
-After initial filtration, the script extracts parameters of diploid state as a reference point. The genome, except sex chromosome, is next divided into segments of uniform CNV status. In the last step CNV types are assigned to each of the segments in regard to this reference. 
+After initial filtration to include only SNP from SUperGood list into analysis, the script extracts parameters of diploid reference. The genome, except sex chromosome, is next divided into segments of uniform CNV status based on baf and coverage. In the last step, karyotypes are assigned to each of the segments in regard to the reference. 
+Results of automatic analysis should be reviewed. Majority of errors can be corrected by adjusting reference coverage (_-m0_ option).
 
-For a detail description of the method, please refer to the: TBP. In general it is strongly encourage to learn about details of the method.
+For a detail description of the method, please refer to the [wiki]. It is strongly encouraged to learn about details of the method before using it.
 
-## Running the script
+## Running the analysis 
 ```
-usage: __main__.py [-h] [-s SAMPLE_NAME] [-n NO_PROCESSES] -i INPUT_FILE
-                   [-c CONFIG] [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}]
-                   [-r] [-m0 COVERAGE_DIPLOID] [-v]
+usage: docna analyze [-h] [-s SAMPLE_NAME] [-n NO_PROCESSES] -i INPUT_FILE
+                     [-c CONFIG]
+                     [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}] [-r]
+                     [-m0 COVERAGE_DIPLOID] [-v]
 
-Scan chromosomes in search for non-HE segments. Assigns copy numbers if can.
+runs the analysis
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -22,7 +24,7 @@ optional arguments:
   -n NO_PROCESSES, --no_processes NO_PROCESSES
                         Number of processes. Default: 1
   -i INPUT_FILE, --input_file INPUT_FILE
-                        Name of the input file with alleles' counts.
+                        Name of the input file with alleles' counts
   -c CONFIG, --config CONFIG
                         INI file with parameters
   -l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}, --level {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}
@@ -37,17 +39,18 @@ optional arguments:
 
 ### The input file
 
-The input file with read counts, _-i_, is expected to contain five columns:
-* chrom: chromosome name
-* position: genomic position
-* reference_count: count of reads with reference 
-* alternative_count: count of reads with non-reference 
-* Type: Type of non-referencness. Only SNP are used.
+The input file, _-i_, should contain tab separated allele counts. It is expected to contain at least five columns and a header:
+* chromosome name
+* genomic position
+* count of reads with reference 
+* count of reads with non-reference 
+* Type of non-referencness. Only SNP are used.
 
 The exact names of the columns can be specified in the config file, in the [InputColumns] section.
 
+Allele counts can be relatively easily obtained by other software, created for that purpose.
 
-Besides the above, script expects two more files with genomic data: cyto-bands and list of SuperGood markers, unless it is specified not to filter (_-f False_) input file. Files names must be specified in [Input] section of the config file.
+Besides the above, script expects two more files with genomic data: cyto-bands and list of SuperGood markers. If no filtering (_-f False_) of input file if required, SuperGood markers are not used and can be omitted. Files names must be specified in [Input] section of the config file.
 
 ### Cyto-band file
 
@@ -68,11 +71,11 @@ The names of those files can be altered by editing configuration file, the [Inpu
 
 ## Output files
 
-Script can output 5 files: found CNA segments, processed data, detailed log, runs and all considered solutions (refer to ... for detailed explanation).
+Script can output 5 files: found CNA segments, processed data, detailed log, runs and all considered solutions (refer to [wiki] for detailed explanation).
 
 ### CNA segments _{sample_name}.bed_
 
-Found CNA segments are reported in a format of BED file, with 7 columns. First three describe genomic range (chromosome, start, end) followed by estimated parameters: allelic imbalance, coverage, copy number, model, distance to model, model score, clonality, clonality score, distance to noise, cytobands, centromere fraction, call. 
+Found CNA segments are reported in a format of BED file, with 7 columns. First three describe genomic range (chromosome, start, end) followed by estimated parameters: allelic imbalance, coverage, copy number, model, distance to model, model score, clonality, clonality score, distance to noise curve, cytobands, centromere fraction, CNV call. 
 
 ###  Processed data _{sample_name}.dat_
 
@@ -80,12 +83,13 @@ File contains input count data, filtered through SG markers list, unless specifi
 
 ### Detailed log _{sample_name}.log_
 
-Contents of this file is self-explanatory. 
+Contents of this file is self-explanatory.
 
 ### Solutions _{sample_name}.solutions_
 
-File reports all found solutions for each run. Intended as an aid in more in-depth analysis of complex cases.
+File reports all found solutions for each run. Intended as an aid in more in-depth analysis of complex cases and debugging.
 
 ### Parameters _{sample_name}.par_
 
 Genome-wide parameters are dumped into this file. 
+
