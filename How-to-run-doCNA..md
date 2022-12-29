@@ -71,7 +71,7 @@ The names of those files can be altered by editing configuration file, the [Inpu
 
 ## Output files
 
-Script can output 5 files: found CNA segments, processed data, detailed log, runs and all considered solutions (refer to [wiki] for detailed explanation).
+Script can output 5 files: found CNA segments, processed data, detailed log, runs and all considered solutions (refer to [wiki](https://github.com/stjude/doCNA/wiki/Theoretical-basis-of-the-method) for detailed explanation).
 
 ### CNA segments _{sample_name}.bed_
 
