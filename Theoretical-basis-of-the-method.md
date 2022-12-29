@@ -1,1 +1,1 @@
-The method is based on the simultaneous analysis of coverage and allelic imbalance.
+Measured sample is composed of mixture of cells: normal cells that are always diploid and a cancer, potentially non diploid cells. The fraction of cancer cells 
