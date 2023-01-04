@@ -12,7 +12,11 @@ The tasks are grouped within the tabs:
 
 ## Genome view
 
-##LOG
-At the moment entire log file is loaded and displayed.
+## LOG
+At the moment, entire log file is loaded and displayed. Additional functionality may be added. 
 
-##CNVs
+## CNVs
+Here all the segments marked as CNVi or CNVb can be reviewed in full details.
+
+## Solution optimization
+This tab runs simple solution optimizer. If after reviewing results at Genome view tab user decides that adjustments are in order, this tab provide a functionality to test multiple solutions.   
