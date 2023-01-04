@@ -11,31 +11,34 @@ $$a_i = baf - {1\over2} = {{1-k} \over {2-k}} - {1\over 2} = {k \over {2\left(2-
 
 On the $\left(c_n,k\right)$ plane karyotype is a piece of a straight line while CNV segment is a point. Assigning karyotype is as simple as finding out which line is closest to the point. The distance itself can be also used to identified segments with complex history as such a segment would be unusually far from any model.
 
-#Diploid reference: $m_0$
+# Diploid reference: $m_0$
 Finding diploid reference point, is performed in two steps. 
-##HE model
+## HE model
 First, in order to stratify markers into (near)heterozygus, labeled with E, and others, mostly homozygus, labeled with N, a HE model is fitted to all of the data.
 
 $$\phi\left(b,m\right)=\phi_G\left(m|m_0,\sigma_m\right) \left[\phi_G\left(b|b_0,\sigma_b\right) + \phi_B\left(m,b|l\right)  \right]$$
 
 _G_ and _B_ stands for Gauss and Binomial distributions. Next, each marker is labeled as nondiploid (N) and probably diploid (E) based on the distance to diploid distribution as resulted from the best fit of the model: $\left(m_0, b_0\right)$.
-##VAF model
+## VAF model
 The stratification if further refine with VAF test, that is a convolution of binomial distribution with the experimental coverage distribution
 
 $$\phi (b|b_0) = \sum _m \phi(b|b_0,m)$$ 
 
 where the $\chi^2$ value is used to score _diploidity_. Genomic regions with high $\chi^2$ are marked as not-diploid (U). The genomic regions that are confirmed to be diploid are also analyzed to catch the width of the _baf_ bands relative to theoretical value to be used later.
 
-#Coverage assessment
+# Coverage assessment
 The coverage, m, is assessed with [Tukey λ distribution](https://en.wikipedia.org/wiki/Tukey_lambda_distribution), where λ is a shape parameter.
 
-#Segmentation and segments profiling
+# Segmentation and segments profiling
 In general terms, segmentation is searching for genomic regions of uniform properties, that is allelic imbalance, coverage and coverage distribution shape: $(\tilde{a}_i, m, \lambda)$, where $\tilde{a}_i$ denotes relative allelic imbalance. Briefly, each chromosome is divided into running windows, within each window those parameters are assessed, each parameter distribution is modeled separately with either single or double gauss distributions and outliers. All possible combinations are next tested to find the one that provide best solution. 
 
-#Model assignment and scoring
+# Model assignment and scoring
 Unlike in segmentation step, the absolute allelic imbalance is required here. That is achieved by introducing baf line widening found earlier in VAF test step. As described at the beginning, the model pick is the closest one. However, that does not guarantee that the choice is correct. 
-##Model score
-The distance to the model can be further analyzed. Under null hypothesis, the observed variation originates from stochastic nature of the process. 
+## Model score
+The distance to the model can be further analyzed. Under null hypothesis, the observed variation originates from stochastic nature of the process, therefore the expectation is that the distance would follow exponential distribution. However, because segments differ in size, the distance must be adjusted by multiplying by $sqrt{n}$, where $n$ is a number of windows in a segment. Having the distribution, the score is calculated as negative base ten logarithm of survival function $(1 - cdf)$. Assuming correct diploid reference, the segments with high scores, are unusually far from all considered models, what suggests either complex evolutionary history or unmodeled karyotype.
+
+## Clonality score
+The segments that are consider of known model/karyotype are scored based on similar logic. [TBC]
 
 
  
