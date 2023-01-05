@@ -20,3 +20,9 @@ Here all the segments marked as CNVi or CNVb can be reviewed in full details.
 
 ## Solution optimization
 This tab runs simple solution optimizer. If after reviewing results at Genome view tab user decides that adjustments are in order, this tab provide a functionality to test a range of diploid coverage $m_0$.    
+
+## Chromosome view
+Here individual chromosomes can be reviewed.
+
+## Report /experimental/
+As a conclusion of hard work, there is a report generated. 
