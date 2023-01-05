@@ -1,8 +1,12 @@
 The viewer has been designed with main focus on reviewing the results, so it is more a reviewer than just a viewer. 
 
-Initial filtration of the segments is based on segment size and fraction of centromere as specified by sliders on the side panel.
+Initial filtration of the segments is based on segment size and fraction of centromere as specified by sliders on the side panel. Only segments with centromere fraction smaller than set threshold and size bigger than threshold are displayed.
 
-The tasks are grouped within the tabs:
+![Filtration and viewing settings](https://github.com/stjude/doCNA/blob/main/examples/Filtration.png)
+
+Additionally, one can manipulate model score threshold, segments with higher score will be displayed as complex, and segments color intensity scale with "Max clonality score".
+
+The tasks to perform are grouped within the tabs 6:
 * Genome view
 * LOG
 * CNVs
