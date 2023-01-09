@@ -18,11 +18,12 @@ The expected here is to see rather significant portions of chromosomes marked as
 ### Solution review
 ![Solution review](https://github.com/stjude/doCNA/blob/main/examples/Solution_review.png)
 
-More in-depth view of sample segmentation and karyotyping can be gain from the analysis of $a_i = a_i (m)$ plot. It is expected to see the segments, represented as dots, in a very close proximity of the lines indicating $a_i (m)$ dependence for each of the considered models. The diploid segments should crowd near $(m = m_0, a_i \approx 0)$ point. Any adjustment to the automatic solution can be tested at "Solution test" tab _/see **Solution optimization**/_.
+More in-depth view of sample segmentation and karyotyping can be gain from the analysis of $a_i = a_i (m)$ plot. It is expected to see the segments, represented as dots, in a very close proximity of the lines indicating $a_i (m)$ dependence for each of the considered models. Please keep in mind that in default run, there are virtually no tetraploid models. The diploid segments should crowd near $(m = m_0, a_i \approx 0)$ point. Any adjustment to the automatic solution can be tested at "Solution test" tab _/see **Solution optimization**/_.
 
 ### Scoring review
 ![Scoring review](https://github.com/stjude/doCNA/blob/main/examples/Scoring_review.png)
 
+Scoring in its core is outlier analysis, thus first the distributions of normal populations should be reviewed /_bottom two CDF plots_/. The top scatter plot puts together all segments. Imbalanced segments are represented as black dots and are expected to spread along the black solid line that represents noise level in normal population. What is consider a CNV is marked in dark red. In the same figure the balanced regions are plotted in gray. 
 
 
 ## LOG
