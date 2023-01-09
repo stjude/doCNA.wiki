@@ -42,4 +42,4 @@ The distance to the model can be further analyzed. Under null hypothesis, the ob
 The segments that are consider of known model/karyotype, that is the model score is below set threshold, are scored in a similar way as models. However, here the clonality and size of the segment are considered. As before, the expectation is that the noise level, that is the non-zero clonality of diploid region, should drop with the segment size. Thus, the noise level is approximated as linear in log-log scale. The distance from the noise line is further use to score segments, with the use of FDR correction.
 
 ### Balanced segments
-Segments that are not considered imbalanced, cannot be scored in a same way as imbalanced segments. Those are scored based on coverage only.
+Segments that are not considered imbalanced, cannot be scored in a same way as imbalanced segments. Those are scored based on coverage only. The coverage is first considered as normally distributed, if the fit does not pass the quality, it is considered as bimodal distribution. The outlier's analysis is performed as desribed.
