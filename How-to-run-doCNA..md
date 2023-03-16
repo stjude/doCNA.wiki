@@ -33,8 +33,12 @@ optional arguments:
                         Generate report with all solutions.
   -m0 COVERAGE_DIPLOID, --coverage_diploid COVERAGE_DIPLOID
                         Coverage of diploid.
+  -m {AAB+AAAB,AA+AAB,AAB+AABB} [{AAB+AAAB,AA+AAB,AAB+AABB} ...], --models {AAB+AAAB,AA+AAB,AAB+AABB} [{AAB+AAAB,AA+AAB,AAB+AABB} ...]
+                        Specify which of extra models should be included.
   -v, --version         Print version
 ```
+*Note that -m option depends on the contents of Models.py*
+
 ## Input files format
 
 ### The input file
