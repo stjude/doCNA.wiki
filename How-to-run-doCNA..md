@@ -3,7 +3,7 @@
 ## How to install
 
 ## Brief description
-After initial filtration to include only SNP from SUperGood list into analysis, the script extracts parameters of diploid reference. The genome, except sex chromosome, is next divided into segments of uniform CNV status based on baf and coverage. In the last step, karyotypes are assigned to each of the segments in regard to the reference. 
+After initial filtration to include only SNP from SuperGood list into analysis, the script extracts parameters of diploid reference. The genome, except sex chromosome, is next divided into segments of uniform CNV status based on baf and coverage. In the last step, karyotypes are assigned to each of the segments in regard to the reference. 
 Results of automatic analysis should be reviewed. Majority of errors can be corrected by adjusting reference coverage (_-m0_ option).
 
 For a detail description of the method, please refer to the [wiki]. It is strongly encouraged to learn about details of the method before using it.
@@ -38,6 +38,8 @@ optional arguments:
   -v, --version         Print version
 ```
 *Note that -m option depends on the contents of Models.py*
+*Note that script is configured by default to reference chromosome names, with the exception of missing "chr" that will be automatically added. However, it can be easily adjusted to handle virtually any names of chromosomes, by simply editing CHROMS_ORDER list in Consts.py. "
+
 
 ## Input files format
 
