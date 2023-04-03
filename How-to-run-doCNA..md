@@ -1,9 +1,7 @@
 # doCNA - mathematical model based decomposition of Whole Genome Sequencing data decomposition into regions of different Copy Number status 
 
-## How to install
-
 ## Brief description
-After initial filtration to include only SNP from SuperGood list into analysis, the script extracts parameters of diploid reference. The genome, except sex chromosome, is next divided into segments of uniform CNV status based on baf and coverage. In the last step, karyotypes are assigned to each of the segments in regard to the reference. 
+After initial filtration to include only SNP from SuperGood list into analysis, the script extracts parameters of diploid reference. Eachof the chromosomes, is next divided into segments of uniform CNV status based on baf and coverage. In the last step, karyotypes are assigned to each of the segments in regard to the reference. 
 Results of automatic analysis should be reviewed. Majority of errors can be corrected by adjusting reference coverage (_-m0_ option).
 
 For a detail description of the method, please refer to the [wiki]. It is strongly encouraged to learn about details of the method before using it.
