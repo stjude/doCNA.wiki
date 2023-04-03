@@ -11,6 +11,12 @@ $$a_i = baf - {1\over2} = {{1-k} \over {2-k}} - {1\over 2} = {k \over {2\left(2-
 
 On the $\left(c_n,k\right)$ plane karyotype is a piece of a straight line while CNV segment is a point. Assigning karyotype is as simple as finding out which line is closest to the point. The distance itself can be also used to identified segments with complex history as such a segment would be unusually far from any model.
 
+
+***
+**NOTE:** doCNA heavily relays on multipole normal approximations. If, for whatever reason, the assumptions are not fulfilled the method is expected to fail. 
+***
+
+
 # Diploid reference: $m_0$
 Finding diploid reference point, is performed in two steps. 
 ## HE model
