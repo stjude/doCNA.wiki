@@ -8,11 +8,9 @@ For a detail description of the method, please refer to the [wiki]. It is strong
 
 ## Running the analysis 
 ```
-usage: docna analyze [-h] [-s SAMPLE_NAME] [-n NO_PROCESSES] -i INPUT_FILE
-                     [-c CONFIG]
-                     [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}] [-r]
-                     [-m0 COVERAGE_DIPLOID] [-v]
-
+usage: docna analyze [-h] [-s SAMPLE_NAME] [-n NO_PROCESSES] -i INPUT_FILE [-c CONFIG] 
+                     [-l {DEBUG,INFO,WARNING,ERROR,CRITICAL,NOTSET}] [-r] [-m0 COVERAGE_DIPLOID] [-v] 
+                     [-m {AB)n,A,AA,AAB,AAAB,AAA,AAAA,AAB+AAAB,AA+AAB,AAB+AABB} [{(ABn,A,AA,AAB,AAAB,AAA,AAAA,AAB+AAAB,AA+AAB,AAB+AABB} ...]]
 runs the analysis
 
 optional arguments:
@@ -31,8 +29,8 @@ optional arguments:
                         Generate report with all solutions.
   -m0 COVERAGE_DIPLOID, --coverage_diploid COVERAGE_DIPLOID
                         Coverage of diploid.
-  -m {AAB+AAAB,AA+AAB,AAB+AABB} [{AAB+AAAB,AA+AAB,AAB+AABB} ...], --models {AAB+AAAB,AA+AAB,AAB+AABB} [{AAB+AAAB,AA+AAB,AAB+AABB} ...]
-                        Specify which of extra models should be included.
+  -m {(AB)n,A,AA,AAB,AAAB,AAA,AAAA,AAB+AAAB,AA+AAB,AAB+AABB} [{(AB)n,A,AA,AAB,AAAB,AAA,AAAA,AAB+AAAB,AA+AAB,AAB+AABB} ...], --models {(AB)n,A,AA,AAB,AAAB,AAA,AAAA,AAB+AAAB,AA+AAB,AAB+AABB} [{(AB)n,A,AA,AAB,AAAB,AAA,AAAA,AAB+AAAB,AA+AAB,AAB+AABB} ...]
+                        Specify which of models should be included.
   -v, --version         Print version
 ```
 *Note that -m option depends on the contents of Models.py*
