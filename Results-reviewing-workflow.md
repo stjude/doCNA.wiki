@@ -51,7 +51,7 @@ It is possible that there is no diploid, so there is no profile in entire range.
 
 ![Solution test](https://github.com/stjude/doCNA/blob/main/examples/Solution_test_fin.png)
 
-Indeed, it seems that the genome underwent whole genome duplication and subsequent loss of one allele on multiple chromosomes.
+Indeed, it seems that another solution is possible: the genome underwent whole genome duplication and subsequent loss of one allele on multiple chromosomes. Additional information would be needed to resolve this ambiguity.
 
 ## Chromosome view
 
