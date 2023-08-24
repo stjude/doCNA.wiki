@@ -77,7 +77,7 @@ Script can output 5 files: found CNA segments, processed data, detailed log, run
 
 ### CNA segments _{sample_name}.bed_
 
-Found CNA segments are reported in a format of BED file, with 7 columns. First three describe genomic range (chromosome, start, end) followed by estimated parameters: allelic imbalance, coverage, copy number, model, distance to model, model score, clonality, clonality score, distance to noise curve, cytobands, centromere fraction, CNV call. 
+Found CNA segments are reported in a format of BED-like file. First three describe genomic range (chromosome, start, end) followed by estimated parameters: allelic imbalance, number of windows within the segments, coverage, copy number, distance to diploid reference, score of diploidy, model, distance to model, model score, clonality, segment symbol, cytobands, centromere fraction. 
 
 ###  Processed data _{sample_name}.dat_
 
