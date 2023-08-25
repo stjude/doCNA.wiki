@@ -1,4 +1,4 @@
-# doCNA - mathematical model based decomposition of Whole Genome Sequencing data decomposition into regions of different Copy Number status 
+# doCNA - mathematical model based decomposition of Whole Genome Sequencing data into regions of different Copy Number status 
 
 ## Brief description
 After initial filtration to include only SNP from SuperGood list into analysis, the script extracts parameters of diploid reference. Eachof the chromosomes, is next divided into segments of uniform CNV status based on baf and coverage. In the last step, karyotypes are assigned to each of the segments in regard to the reference. 
@@ -93,5 +93,24 @@ File reports all found solutions for each run. Intended as an aid in more in-dep
 
 ### Parameters _{sample_name}.par_
 
-Genome-wide parameters are dumped into this file. 
+Genome-wide parameters are dumped into this file. The meaning of the parameters is as follows:
 
+$m_0$, l - diploid reference parameters as estimated by lambda distribution for E part of the chromosomes, used to calculate copy number. The l stands for $\lambda$
+
+$v_0$ - vaf/baf of diploid reference, based on BAF test
+
+fb - widening parameter
+
+$m$, $s$ - parameters of the gaussian, index (marked with underscore) indicates the parameter modeled
+
+indexes $ai$ and $cn$ indicates allelic imbalance and copy number, respectively. Those are used in diploidy distance test to z score the distance 
+
+index $d$ indicates the distance to diploid reference distribution
+
+$a_d$ is a parameter in exponential distribution describirng distance to the model
+
+models - list of models used to kariotype the sample
+
+thr_model - estimated threshold for model score
+
+thr_HE - estimated threshold for score of diploidity /score_HE/
